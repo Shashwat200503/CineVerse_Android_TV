@@ -1,0 +1,22 @@
+# Gradle / build
+.gradle/
+build/
+/build
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config (secrets)
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystores (never commit)
+*.jks
+*.keystore
