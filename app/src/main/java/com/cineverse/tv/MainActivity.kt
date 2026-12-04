@@ -1,4 +1,7 @@
 package com.cineverse.tv
+import com.cineverse.tv.data.remote.TmdbApi
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,20 +16,14 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Surface
 import com.cineverse.tv.ui.theme.CineVerseTheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject lateinit var api: TmdbApi
+
     @OptIn(ExperimentalTvMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            CineVerseTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    shape = RectangleShape
-                ) {
-                    Greeting("Android")
-                }
-            }
-        }
     }
 }
 
