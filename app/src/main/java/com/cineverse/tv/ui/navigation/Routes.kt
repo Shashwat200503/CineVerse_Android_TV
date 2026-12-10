@@ -4,8 +4,11 @@ object Routes {
     const val SPLASH = "splash"
     const val PROFILES = "profiles"
     const val HOME = "home"
-    const val SEARCH = "search"
     const val MY_LIST = "mylist"
+
+    // search?genre=28   (genre is optional, -1 = none)
+    const val SEARCH = "search?genre={genre}"
+    fun search(genreId: Int? = null) = if (genreId == null) "search" else "search?genre=$genreId"
 
     // details/{type}/{id}   type = "movie" or "tv"
     const val DETAILS = "details/{type}/{id}"
