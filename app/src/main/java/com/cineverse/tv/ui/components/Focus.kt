@@ -65,7 +65,8 @@ fun CineButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    primary: Boolean = true
+    primary: Boolean = true,
+    compact: Boolean = false
 ) {
     FocusableScale(
         onClick = onClick,
@@ -82,10 +83,18 @@ fun CineButton(
         Box(
             modifier = Modifier
                 .background(bg)
-                .padding(horizontal = 32.dp, vertical = 14.dp),
+                .padding(
+                    horizontal = if (compact) 20.dp else 32.dp,
+                    vertical = if (compact) 8.dp else 14.dp
+                ),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = text, color = fg, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                text = text,
+                color = fg,
+                fontSize = if (compact) 15.sp else 20.sp,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }
