@@ -15,7 +15,7 @@ data class SearchFilters(
     val genreId: Int? = null,          // applies when browsing (empty search box)
     val year: Int? = null,
     val minRating: Double? = null,     // 0.0 to 10.0
-    val sortBy: String = "popularity.desc"  // or "vote_average.desc", "primary_release_date.desc"
+    val sortBy: String = "popularity.desc"
 ) {
     val isActive get() = type != null || genreId != null || year != null || minRating != null
 }
@@ -32,16 +32,20 @@ class SearchViewModel @Inject constructor(
     private val _filters = MutableStateFlow(SearchFilters())
     val filters: StateFlow<SearchFilters> = _filters
 
+    private val _retry = MutableStateFlow(0)
+
     private val _movieGenres = MutableStateFlow<List<Genre>>(emptyList())
     val movieGenres: StateFlow<List<Genre>> = _movieGenres
     private val _tvGenres = MutableStateFlow<List<Genre>>(emptyList())
     val tvGenres: StateFlow<List<Genre>> = _tvGenres
 
-    /** Empty = idle (nothing typed, no filter) or no results; the screen can check query/filters. */
+    /** Empty = idle (nothing typed, no filter) or no results; the screen checks query/filters. */
     val results: StateFlow<UiState<List<MediaItem>>> =
-        combine(_query.debounce(400).distinctUntilChanged(), _filters) { q, f -> q.trim() to f }
+        combine(_query.debounce(400).distinctUntilChanged(), _filters, _retry) { q, f, r ->
+            Triple(q.trim(), f, r)
+        }
             .distinctUntilChanged()
-            .flatMapLatest { (q, f) ->
+            .flatMapLatest { (q, f, _) ->
                 flow<UiState<List<MediaItem>>> {
                     if (q.isBlank() && !f.isActive) {
                         emit(UiState.Empty)
@@ -68,6 +72,7 @@ class SearchViewModel @Inject constructor(
     fun setMinRating(r: Double?) = _filters.update { it.copy(minRating = r) }
     fun setSort(sort: String) = _filters.update { it.copy(sortBy = sort) }
     fun clearFilters() { _filters.value = SearchFilters() }
+    fun retry() { _retry.update { it + 1 } }
 
     // ---- Internals ----
     private suspend fun runSearch(q: String, f: SearchFilters): UiState<List<MediaItem>> =
