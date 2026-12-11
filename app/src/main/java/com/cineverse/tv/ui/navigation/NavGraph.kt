@@ -10,12 +10,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.cineverse.tv.ui.components.PlaceholderScreen
 import com.cineverse.tv.ui.details.DetailsScreen
 import com.cineverse.tv.ui.home.HomeScreen
 import com.cineverse.tv.ui.mylist.MyListScreen
 import com.cineverse.tv.ui.player.PlayerScreen
 import com.cineverse.tv.ui.profile.ProfileScreen
+import com.cineverse.tv.ui.search.SearchScreen
 import com.cineverse.tv.ui.splash.SplashScreen
 import com.cineverse.tv.ui.theme.CineColors
 
@@ -85,6 +85,19 @@ fun CineNavGraph() {
             }
 
             composable(
+                Routes.SEARCH,
+                arguments = listOf(navArgument("genre") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                })
+            ) { entry ->
+                SearchScreen(
+                    initialGenre = entry.arguments?.getInt("genre") ?: -1,
+                    onItemClick = { item -> nav.navigate(Routes.details(item.mediaType, item.id)) }
+                )
+            }
+
+            composable(
                 Routes.PLAYER,
                 arguments = listOf(
                     navArgument("type") { type = NavType.StringType },
@@ -102,15 +115,6 @@ fun CineNavGraph() {
                     onBack = { nav.popBackStack() }
                 )
             }
-
-            // ---- Temporary placeholder, replaced in the next step ----
-            composable(
-                Routes.SEARCH,
-                arguments = listOf(navArgument("genre") {
-                    type = NavType.IntType
-                    defaultValue = -1
-                })
-            ) { PlaceholderScreen("Search") }
         }
     }
 }
