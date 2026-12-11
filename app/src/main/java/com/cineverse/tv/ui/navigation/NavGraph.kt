@@ -14,6 +14,7 @@ import com.cineverse.tv.ui.components.PlaceholderScreen
 import com.cineverse.tv.ui.details.DetailsScreen
 import com.cineverse.tv.ui.home.HomeScreen
 import com.cineverse.tv.ui.mylist.MyListScreen
+import com.cineverse.tv.ui.player.PlayerScreen
 import com.cineverse.tv.ui.profile.ProfileScreen
 import com.cineverse.tv.ui.splash.SplashScreen
 import com.cineverse.tv.ui.theme.CineColors
@@ -83,15 +84,6 @@ fun CineNavGraph() {
                 )
             }
 
-            // ---- Temporary placeholders, replaced in the next steps ----
-            composable(
-                Routes.SEARCH,
-                arguments = listOf(navArgument("genre") {
-                    type = NavType.IntType
-                    defaultValue = -1
-                })
-            ) { PlaceholderScreen("Search") }
-
             composable(
                 Routes.PLAYER,
                 arguments = listOf(
@@ -100,7 +92,25 @@ fun CineNavGraph() {
                     navArgument("season") { type = NavType.IntType; defaultValue = 0 },
                     navArgument("episode") { type = NavType.IntType; defaultValue = 0 }
                 )
-            ) { PlaceholderScreen("Player") }
+            ) { entry ->
+                val args = entry.arguments
+                PlayerScreen(
+                    type = args?.getString("type").orEmpty(),
+                    id = args?.getInt("id") ?: 0,
+                    season = args?.getInt("season") ?: 0,
+                    episode = args?.getInt("episode") ?: 0,
+                    onBack = { nav.popBackStack() }
+                )
+            }
+
+            // ---- Temporary placeholder, replaced in the next step ----
+            composable(
+                Routes.SEARCH,
+                arguments = listOf(navArgument("genre") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                })
+            ) { PlaceholderScreen("Search") }
         }
     }
 }

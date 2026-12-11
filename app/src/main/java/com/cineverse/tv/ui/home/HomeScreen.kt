@@ -116,7 +116,10 @@ fun HomeScreen(
                 FeaturedBanner(
                     items = featured,
                     playFocus = playFocus,
-                    onPlay = { onPlay(it.mediaType, it.id, 0, 0) },
+                    onPlay = {
+                        val tv = it.mediaType == MediaTypes.TV
+                        onPlay(it.mediaType, it.id, if (tv) 1 else 0, if (tv) 1 else 0)
+                    },
                     onInfo = onItemClick
                 )
             }
