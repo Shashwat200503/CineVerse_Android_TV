@@ -11,7 +11,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.cineverse.tv.ui.components.PlaceholderScreen
+import com.cineverse.tv.ui.details.DetailsScreen
 import com.cineverse.tv.ui.home.HomeScreen
+import com.cineverse.tv.ui.mylist.MyListScreen
 import com.cineverse.tv.ui.profile.ProfileScreen
 import com.cineverse.tv.ui.splash.SplashScreen
 import com.cineverse.tv.ui.theme.CineColors
@@ -56,15 +58,32 @@ fun CineNavGraph() {
                 )
             }
 
-            // ---- Temporary placeholders, replaced one by one in the next steps ----
             composable(
                 Routes.DETAILS,
                 arguments = listOf(
                     navArgument("type") { type = NavType.StringType },
                     navArgument("id") { type = NavType.IntType }
                 )
-            ) { PlaceholderScreen("Details") }
+            ) { entry ->
+                val type = entry.arguments?.getString("type").orEmpty()
+                val id = entry.arguments?.getInt("id") ?: 0
+                DetailsScreen(
+                    type = type,
+                    id = id,
+                    onPlay = { season, episode ->
+                        nav.navigate(Routes.player(type, id, season, episode))
+                    },
+                    onItemClick = { item -> nav.navigate(Routes.details(item.mediaType, item.id)) }
+                )
+            }
 
+            composable(Routes.MY_LIST) {
+                MyListScreen(
+                    onItemClick = { item -> nav.navigate(Routes.details(item.mediaType, item.id)) }
+                )
+            }
+
+            // ---- Temporary placeholders, replaced in the next steps ----
             composable(
                 Routes.SEARCH,
                 arguments = listOf(navArgument("genre") {
@@ -72,8 +91,6 @@ fun CineNavGraph() {
                     defaultValue = -1
                 })
             ) { PlaceholderScreen("Search") }
-
-            composable(Routes.MY_LIST) { PlaceholderScreen("My List") }
 
             composable(
                 Routes.PLAYER,
