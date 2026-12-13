@@ -1,8 +1,5 @@
 import java.util.Properties
 
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
-}
 
 plugins {
     alias(libs.plugins.android.application)
