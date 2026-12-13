@@ -141,6 +141,7 @@ CineVerse_Android_TV/
 - A **TMDB account and API key** (free).
 - An **Android TV emulator** (Device Manager, then Create Device, then TV, then Television (1080p)) or an Android TV / Fire TV device with developer options and ADB debugging enabled.
 - Internet access on the device or emulator. If the emulator's date and time are wrong, HTTPS requests fail, so cold boot it if you see "Secure connection failed".
+- **JDK:** Gradle is configured (`gradle/gradle-daemon-jvm.properties`) to use JDK 25 and downloads it automatically on the first sync, so internet access is needed the first time.
 
 ## TMDB API key setup (for developers)
 
